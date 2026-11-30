@@ -1,5 +1,12 @@
 # Offene Punkte
 
+- **`fragen neu` vergibt Nummern doppelt, wenn ein anderer Rechner noch nicht gezogen ist:** `hoechste()`
+  liest nur den lokalen Stand von `~/projects`, der Zähler liegt je Rechner unter `~/.local/state/fragen`.
+  Frage 1348 entstand am 29.11. auf dem Laptop (find-jobs `947aa751`), kam hier erst am 30.11. um 09:24 per
+  `pull` an und wurde vorher hier für fubeto nochmals vergeben. Vorschlag: `neu` zieht die Repos unter
+  `~/projects` vorher (`git pull --rebase`, wie `git-sync-all`) oder bricht ab, wenn ein Repo hinter seinem
+  Remote liegt; der Test dazu mit einem Repo-Paar ohne Netz.
+
 - **Exa-Guthaben aufgebraucht:** `recherche.py` bricht mit «HTTP Error 402: Payment Required» ab;
   bis zur Aufladung nur mit `--ohne-exa` und Gegenprobe. Goran: Guthaben auf dashboard.exa.ai aufladen oder bis zum
   nächsten Monatsguthaben warten.
