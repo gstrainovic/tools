@@ -13,7 +13,7 @@ if ! curl --version >/dev/null 2>&1 && [ -x "$WINDOWS_CURL" ]; then
   curl() { "$WINDOWS_CURL" "$@"; }
 fi
 CLOUD=PCP-CTPZLR8-dc3-a
-LIMIT_CHF=${LIMIT_CHF:-60}  # Produktion und Dev-Instanzen wartungsheft-dev und dms-dev (je rund 13.5 CHF laufend) plus Suchlauf find-jobs-lauf (a2-ram4-disk20, rund 11 CHF mit IPv4); Reserve für Snapshots und IPv4
+LIMIT_CHF=${LIMIT_CHF:-70}  # Gorans Entscheid 1351a: vier Instanzen mit 4 GB (wartungsheft, odoo, chat, find-jobs-lauf) kosten ab 01.01.2027 das 1,3-fache, rund 65 CHF mit IPv4 und Sicherungen; ein Alarm beim Wecken einer Dev-Instanz ist gewollt
 MAIL_TO=${MAIL_TO:-g.strainovic@gmail.com}
 CREDIT_END=2026-12-31
 HOURS=730
