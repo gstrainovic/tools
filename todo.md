@@ -7,6 +7,12 @@
   `~/projects` vorher (`git pull --rebase`, wie `git-sync-all`) oder bricht ab, wenn ein Repo hinter seinem
   Remote liegt; der Test dazu mit einem Repo-Paar ohne Netz.
 
+- **`hooks/skill-hinweis.sh` verlangt Skills, die in der Sitzung nicht ladbar sind:** Das Wort «Mail» im Prompt löst
+  den Hinweis auf `nachhalten` aus. Dieser Skill liegt nur in `find-jobs/.claude/skills/`, in anderen Repos meldet
+  das Skill-Werkzeug «Unknown skill» (so bei einem Entwurf im Firmenkonto aus `risscockpit-client`). Vorschlag:
+  `hinzu` meldet einen Skill nur, wenn es ihn unter `~/.claude/skills/` oder in `.claude/skills/` des Arbeitsordners
+  (`cwd` der Hook-Eingabe) gibt, mit Test.
+
 - **Exa-Guthaben aufgebraucht:** `recherche.py` bricht mit «HTTP Error 402: Payment Required» ab;
   bis zur Aufladung nur mit `--ohne-exa` und Gegenprobe. Goran: Guthaben auf dashboard.exa.ai aufladen oder bis zum
   nächsten Monatsguthaben warten.
