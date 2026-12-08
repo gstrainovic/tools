@@ -1,11 +1,5 @@
 # Offene Punkte
 
-- **Gmail-Connector übersieht Mails (Frage 1419):** Davids Antwort an Sanitas vom 30.11.2026 (von
-  `d4vid.s24@gmail.com`, Gmail-UID 55558) fand der Gmail-Connector weder mit `from:d4vids24@gmail.com` noch mit
-  den Stichworten «sanitas» oder «Kündigung»; `mailbox search gmail 'FROM "d4vids24"'` fand sie sofort. Frage 1419:
-  In `skills-privat/claude/gemeinsam.md` (Abschnitt «Mails schreiben nur mit mailbox») die Regel aufnehmen «Findet
-  der Gmail-Connector nichts, mit `mailbox search` gegenprüfen, bevor etwas als fehlend gemeldet wird»?
-
 - **`fragen neu` vergibt Nummern doppelt, wenn ein anderer Rechner noch nicht gezogen ist:** `hoechste()`
   liest nur den lokalen Stand von `~/projects`, der Zähler liegt je Rechner unter `~/.local/state/fragen`.
   Frage 1348 entstand am 29.11. auf dem Laptop (find-jobs `947aa751`), kam hier erst am 30.11. um 09:24 per
