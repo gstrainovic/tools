@@ -103,7 +103,11 @@ Formulare vorbereiten, darum nie playwright-cli verbieten, nur Claude in Chrome.
   --timeout 900 --dest org.gnome.Shell --object-path /org/gnome/Shell --method
   org.gnome.Shell.Extensions.InstallRemoteExtension 'window-calls@domandoman.xyz'`, Goran bestätigt den
   GNOME-Dialog (eine von Hand nach `~/.local/share/gnome-shell/extensions` kopierte Erweiterung lädt die Shell
-  erst nach neuer Anmeldung). Ohne Window Calls hängt das Skript wie früher in Gorans Fenster an.
+  erst nach neuer Anmeldung). Ohne Window Calls hängt das Skript wie früher in Gorans Fenster an. Liegt der
+  Session-Tab nach dem Anhängen in Gorans Fenster, schiebt das Skript das Arbeitsfenster trotzdem zurück, löst die
+  Session und endet mit Code 1. Der Hook `tools/hooks/arbeitsfenster-wache.py` (Pre- und PostToolUse für Bash)
+  schiebt das Arbeitsfenster vor und nach jedem Browserbefehl zurück auf Arbeitsfläche 2, falls es auf Gorans
+  Arbeitsfläche liegt, und meldet das; dann Gorans Fenster auf fremde Tabs prüfen und es ihm sagen.
 - **Windows (HP Elite Mini):** `python3 ~\projects\tools\chrome_anhaengen.py` (Goran, 03.11.2026): öffnet ein
   neues Fenster in Gorans laufendem Chrome (es blitzt kurz auf Desktop 1 auf; Chrome kennt keinen Startparameter
   für einen anderen Desktop, Chromium-Doku `docs/windows_virtual_desktop_handling.md`), hängt an, solange es dort den

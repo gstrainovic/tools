@@ -29,6 +29,8 @@ EOF
   echo "- Page URL: about:blank"
 fi
 if [[ "$*" == *run-code* ]]; then
+  # Fenstertitel folgt dem Tab verzögert: der erste Aufruf ändert ihn (noch) nicht.
+  if [[ -f "$VERZOEGERT" && ! -f "$VERZOEGERT.1" ]]; then touch "$VERZOEGERT.1"; echo "### Result"; echo "ok"; exit 0; fi
   # document.title = 'Arbeitsfenster <session>' im Session-Tab: Fenstertitel folgt dem Tab.
   python3 - "$FENSTER" "$*" <<'EOF'
 import json, re, sys
@@ -247,11 +249,20 @@ class ChromeAnhaengen(unittest.TestCase):
         (self.tmp / "bin" / "google-chrome").write_text(FALSCH_CHROME.replace('f.append(', 'f[1]["focus"] = True; f.append(')
                                                           .replace('"focus": True, "minimized"', '"focus": False, "minimized"'))
         r = self.lauf()
-        self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertFalse(any("Minimize" in z or "MoveToWorkspace" in z for z in self.aufrufe()))
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertTrue(self.auf_arbeitsflaeche_2(900), "Arbeitsfenster bleibt nie auf Gorans Arbeitsfläche")
         self.assertFalse(self.fenster()[2]["minimized"])
-        self.assertFalse(self.auf_arbeitsflaeche_2(2))
-        self.assertIn("nicht im Arbeitsfenster", r.stdout)
+        self.assertFalse(self.auf_arbeitsflaeche_2(2), "Gorans Fenster unberührt")
+        self.assertTrue(any("detach" in z for z in self.aufrufe()), "Session in Gorans Fenster wird gelöst")
+        self.assertIn("nicht im Arbeitsfenster", r.stderr)
+
+    def test_verzoegerter_fenstertitel_wird_abgewartet(self):
+        self.env["VERZOEGERT"] = str(self.tmp / "verzoegert")
+        (self.tmp / "verzoegert").touch()
+        r = self.lauf()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(self.auf_arbeitsflaeche_2(900))
+        self.assertFalse(any("detach" in z for z in self.aufrufe()))
 
     def test_zeigen_holt_das_arbeitsfenster_zu_goran_und_verstecken_schickt_es_zurueck(self):
         self.setze_fenster([fenster(1, "org.gnome.Ptyxis", "Terminal", fokus=True),

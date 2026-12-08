@@ -177,8 +177,13 @@ def titel_setzen(session: str) -> str:
     return titel
 
 
-def tab_im_fenster(session: str, fenster: Fenster, fenster_id: int) -> bool:
-    return fenster.id_mit_titel(titel_setzen(session)) == fenster_id
+def tab_im_fenster(session: str, fenster: Fenster, fenster_id: int, versuche: int = 6) -> bool:
+    """Der Fenstertitel folgt dem Tab mit Verzögerung: mehrmals setzen und nachsehen, bevor es als fremd gilt."""
+    for _ in range(versuche):
+        if fenster.id_mit_titel(titel_setzen(session)) == fenster_id:
+            return True
+        time.sleep(0.5)
+    return False
 
 
 class WindowsDesktop:
@@ -447,10 +452,15 @@ def main() -> int:
         fenster.verstecken(fenster_id)
         print(f"Session {s} angehängt, Arbeitsfenster {fenster_id} auf Arbeitsfläche {ARBEITSDESKTOP + 1}")
         eigenes_fenster_sichern(fenster, fenster_id)
-    else:
-        print(f"Session {s} angehängt, aber der Session-Tab liegt nicht im Arbeitsfenster {fenster_id} "
-              f"(Goran hat wohl dazwischen geklickt); nichts versteckt")
-    return 0
+        return 0
+    # Session-Tab liegt in Gorans Fenster: dort zu arbeiten ist verboten. Arbeitsfenster trotzdem zurück auf
+    # Arbeitsfläche 2 (es wurde zum Anhängen hergeholt) und die Session lösen.
+    fenster.verstecken(fenster_id)
+    cli_lauf([f"-s={s}", "detach"])
+    print(f"FEHLER: Session-Tab liegt nicht im Arbeitsfenster {fenster_id}, sondern in Gorans Fenster (wohl "
+          f"dazwischen geklickt); Session {s} wieder gelöst, Arbeitsfenster auf Arbeitsfläche "
+          f"{ARBEITSDESKTOP + 1}. Erneut aufrufen.", file=sys.stderr)
+    return 1
 
 
 if __name__ == "__main__":
