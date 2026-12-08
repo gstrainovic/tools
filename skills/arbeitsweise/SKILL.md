@@ -1,6 +1,6 @@
 ---
 name: arbeitsweise
-description: Allgemeine Arbeitsregeln für alle Repos - Hintergrundprozesse und Warte-Schleifen (nie pgrep -f auf den eigenen Befehl), Status «nichts läuft mehr», Tests ohne Zuschauen, Geheimnisse aus Dateien per Skript nutzen, Abläufe nach Skill automatisieren, Rückmeldungen auf alle gleichartigen Stellen anwenden, keine Cloud-Runner, Modellwahl beim Delegieren (Skript vor Haiku vor Sonnet vor Opus, Entscheide im Hauptmodell). Laden, bevor Hintergrundprozesse, Agenten oder Subagenten gestartet, Tests am Gerät, Automatisierungen, Builds oder CI aufgesetzt werden, wenn ein Passwort gebraucht wird, und wenn Goran etwas korrigiert.
+description: Allgemeine Arbeitsregeln für alle Repos - Hintergrundprozesse und Warte-Schleifen (nie pgrep -f auf den eigenen Befehl), Status «nichts läuft mehr», Tests ohne Zuschauen, Geheimnisse aus Dateien per Skript nutzen, Abläufe nach Skill automatisieren, Rückmeldungen auf alle gleichartigen Stellen anwenden, keine Cloud-Runner, Installieren erst bei Bedarf, Modellwahl beim Delegieren (Skript vor Haiku vor Sonnet vor Opus, Entscheide im Hauptmodell). Laden, bevor Hintergrundprozesse, Agenten oder Subagenten gestartet, Tests am Gerät, Automatisierungen, Builds oder CI aufgesetzt werden, bevor etwas installiert wird, wenn ein Passwort gebraucht wird, und wenn Goran etwas korrigiert.
 ---
 
 # Arbeitsweise (alle Repos)
@@ -182,3 +182,9 @@ Keine GitHub Actions oder andere Cloud-Runner ohne ausdrückliche Erlaubnis, wei
 (Windows-Runner zählen doppelt). Builds laufen lokal, auf dem HP Elite Mini (Windows) oder der eigenen
 Infomaniak-Instanz. Keine Workflow-Dateien anlegen, die von selbst auf Push oder Tag starten. Ist ein
 Cloud-Runner der einzige Weg (macOS), vorher fragen und die Kosten nennen.
+
+## Installieren erst bei Bedarf
+
+Werkzeuge, Laufzeiten und Dienste (uv, node, cargo, MCP-Server wie tui-driver) erst installieren, wenn eine
+Aufgabe sie braucht, nie auf Vorrat beim Einrichten eines Rechners. Ein MCP-Server aus `settings.json`, dessen
+Programm fehlt, bleibt dort stehen: die Datei gilt für alle Rechner.
