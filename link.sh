@@ -48,8 +48,12 @@ done
 # Globale Dateien aus dem privaten Repo (Quelle in skills-privat/claude/ → Ziel unter HOME);
 # eine vorhandene echte Datei wird vorher als <ziel>.vor-link-<Zeit> gesichert
 GLOBAL_DIR="$HOME/projects/skills-privat/claude"
+# globale CLAUDE.md je Rechner: CLAUDE-<Rechnername>.md, falls vorhanden (etwa der Server «dev»), sonst CLAUDE.md
+RECHNER="${RECHNER:-$(hostname -s)}"
+CLAUDE_QUELLE="CLAUDE.md"
+[[ -f "$GLOBAL_DIR/CLAUDE-$RECHNER.md" ]] && CLAUDE_QUELLE="CLAUDE-$RECHNER.md"
 declare -A GLOBAL_FILES=(
-    [CLAUDE.md]=".claude/CLAUDE.md"
+    [$CLAUDE_QUELLE]=".claude/CLAUDE.md"
     [settings.json]=".claude/settings.json"
     [caveman-statusline.sh]=".claude/caveman-statusline.sh"
     [projects-AGENTS.md]="projects/AGENTS.md"

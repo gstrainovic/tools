@@ -155,6 +155,21 @@ else
 fi
 rm -rf "$TMP_HOME"
 
+# Test 10a: Gibt es CLAUDE-<Rechnername>.md, verknüpft link.sh diese statt CLAUDE.md
+TMP_HOME="$(mktemp -d)"
+mkdir -p "$TMP_HOME/projects/skills-privat/claude"
+echo "# Global" > "$TMP_HOME/projects/skills-privat/claude/CLAUDE.md"
+echo "# Server" > "$TMP_HOME/projects/skills-privat/claude/CLAUDE-testrechner.md"
+if HOME="$TMP_HOME" RECHNER=testrechner bash "$ROOT/link.sh" >/dev/null 2>&1 \
+    && [[ "$(readlink -e "$TMP_HOME/.claude/CLAUDE.md")" == "$TMP_HOME/projects/skills-privat/claude/CLAUDE-testrechner.md" ]] \
+    && HOME="$TMP_HOME" RECHNER=anderer bash "$ROOT/link.sh" >/dev/null 2>&1 \
+    && [[ "$(readlink -e "$TMP_HOME/.claude/CLAUDE.md")" == "$TMP_HOME/projects/skills-privat/claude/CLAUDE.md" ]]; then
+    pass "link.sh: CLAUDE-<Rechnername>.md hat Vorrang, sonst CLAUDE.md"
+else
+    fail "link.sh: CLAUDE-<Rechnername>.md nicht berücksichtigt"
+fi
+rm -rf "$TMP_HOME"
+
 # Test 10b: link.sh verknüpft die übrigen globalen Dateien aus skills-privat/claude und sichert vorhandene echte Dateien
 TMP_HOME="$(mktemp -d)"
 mkdir -p "$TMP_HOME/projects/skills-privat/claude" "$TMP_HOME/.claude"
