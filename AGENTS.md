@@ -24,7 +24,7 @@ mcp-tui-driver, die Konten-Vorlage für mailbox und die MCP-Config. `link.sh` (l
 auch allein ausführbar, idempotent) verknüpft die Scripts nach `~/.local/bin` und jeden Ordner unter
 `skills/` nach `~/.claude/skills/<name>`, dazu die Skills aus dem privaten Repo
 `~/projects/skills-privat` (setup.sh klont es) und von dort aus `skills-privat/claude/` die globalen Dateien
-`~/.claude/CLAUDE.md`, `~/.claude/settings.json`, `~/.claude/caveman-statusline.sh`, `~/projects/AGENTS.md`
+`~/.claude/CLAUDE.md` (Quelle `CLAUDE-<Rechnername>.md`, falls vorhanden, sonst `CLAUDE.md`), `~/.claude/settings.json`, `~/.claude/caveman-statusline.sh`, `~/projects/AGENTS.md`
 (Quelle `projects-AGENTS.md`) und `~/.agents/.skill-lock.json` (Quelle `skill-lock.json`, Liste der fremden Skills
 für `npx skills`); eine vorhandene echte Datei wird als `<ziel>.vor-link-<Zeit>` gesichert.
 
