@@ -101,7 +101,7 @@ for skill in "$ROOT"/skills/*/; do
         continue
     fi
     if [[ "$(head -1 "$file")" == "---" ]] \
-        && awk 'NR>1 && /^---$/ {exit} NR>1' "$file" | grep -qx "name: $name" \
+        && awk 'NR>1 && /^---$/ {exit} NR>1' "$file" | grep -qxE "name: ('$name'|\"$name\"|$name)" \
         && awk 'NR>1 && /^---$/ {exit} NR>1' "$file" | grep -qE '^description: .+'; then
         pass "skills/$name: Frontmatter ok"
     else
