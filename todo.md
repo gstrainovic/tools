@@ -1,5 +1,12 @@
 # Offene Punkte
 
+- **Kostenwächter zählt die Instanz `dev` nicht mit:** `wartungsheft-cost-watch.sh` meldet «Unbekannter Flavor
+  a4-ram16-disk0 bei Instanz dev» und das Volume `dev-boot` als nicht eingeplant (Mail «Wartungsheft Cloud:
+  Ressourcen-Hinweis» vom 08.12.); die Schätzung von CHF 53.96 pro Monat ist darum zu tief, und das Startguthaben
+  von CHF 300 läuft am 31.12.2026 aus. Nächster Schritt: Stundenpreis von a4-ram16-disk0 und Volumenpreis je GB im
+  Infomaniak-Manager bzw. per OpenStack-API nachsehen (die öffentliche Preisseite nennt den Flavor nicht), in
+  `FLAVORS` und für Volumes eintragen, Test mit einem Volume ohne Plan.
+
 - **`fragen neu` vergibt Nummern doppelt, wenn ein anderer Rechner noch nicht gezogen ist:** `hoechste()`
   liest nur den lokalen Stand von `~/projects`, der Zähler liegt je Rechner unter `~/.local/state/fragen`.
   Frage 1348 entstand am 29.11. auf dem Laptop (find-jobs `947aa751`), kam hier erst am 30.11. um 09:24 per
