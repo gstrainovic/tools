@@ -1,11 +1,13 @@
 # Offene Punkte
 
-- **Frage 1438: Telegram-Gruppe auch auf dev?** Das Plugin ist hier installiert, es fehlen Bun und der Token
-  (`~/.claude/channels/telegram/.env`), und eine Sitzung hört nur mit `--channels`. Grenzen: Telegram erlaubt je
-  Bot nur einen Abrufer (`server.ts`: 409 Conflict, wenn Laptop und dev gleichzeitig lauschen), und dev schaltet
-  sich per `leerlauf-aus.timer` ohne SSH-Verbindung ab. Vorschlag: Lauscher dauerhaft auf dev in tmux, Laptop
-  startet ohne `--channels`, Leerlauf-Abschaltung zählt die Sitzung als aktiv; vorher den Stundenpreis von dev
-  klären (Punkt Kostenwächter).
+- **Frage 1439: Telegram-Gruppe auf dev nach Gorans Entscheid 1438a (dauerhaft auf dev)?** Kosten: dev
+  (a4-ram16-disk0) kostet geschätzt 0.02 €/h, rund 15 € im Monat bei Dauerbetrieb (Preisliste
+  infomaniak.com/en/hosting/public-cloud/prices: a4_ram8_disk0 0.0145, a4_ram16_disk20_perf2 0.02446 €/h), dazu
+  das Volume mit 100 GB perf1 (0.00011 €/GB/h, rund 8 €/Monat). Das hebt die Schätzung des Kostenwächters (rund
+  54 CHF ohne dev) über das Limit von 70 CHF (Entscheid 1351a); der Laptop läuft wegen des Kleinanzeigen-Timers
+  ohnehin rund um die Uhr. Vorschlag: Telegram bleibt auf dem Laptop, dev bekommt den Zugang per Rückkanal
+  (Punkt oben). Grenzen für dev: Telegram erlaubt je Bot nur einen Abrufer (409 Conflict), dev schaltet sich per
+  `leerlauf-aus.timer` ohne SSH ab; Token liegt im Tresor (`~/.claude/channels/telegram/.env`), Bun fehlt hier.
 
 - **Laptop von dev aus erreichbar machen:** Auf dem Linux-Laptop einmal
   `cd ~/projects/tools && git fetch && bash <(git show origin/master:laptop-zugang-einrichten.sh)` ausführen
