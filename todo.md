@@ -1,5 +1,12 @@
 # Offene Punkte
 
+- **Frage 1438: Telegram-Gruppe auch auf dev?** Das Plugin ist hier installiert, es fehlen Bun und der Token
+  (`~/.claude/channels/telegram/.env`), und eine Sitzung hört nur mit `--channels`. Grenzen: Telegram erlaubt je
+  Bot nur einen Abrufer (`server.ts`: 409 Conflict, wenn Laptop und dev gleichzeitig lauschen), und dev schaltet
+  sich per `leerlauf-aus.timer` ohne SSH-Verbindung ab. Vorschlag: Lauscher dauerhaft auf dev in tmux, Laptop
+  startet ohne `--channels`, Leerlauf-Abschaltung zählt die Sitzung als aktiv; vorher den Stundenpreis von dev
+  klären (Punkt Kostenwächter).
+
 - **Laptop von dev aus erreichbar machen:** Auf dem Linux-Laptop einmal
   `cd ~/projects/tools && git fetch && bash <(git show origin/master:laptop-zugang-einrichten.sh)` ausführen
   (fragt das sudo-Passwort). Danach auf dev `ssh laptop hostname` prüfen, den Zugang in `~/.claude/CLAUDE.md`
