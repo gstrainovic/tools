@@ -1,5 +1,10 @@
 # Offene Punkte
 
+- **Laptop von dev aus erreichbar machen:** Auf dem Linux-Laptop einmal
+  `cd ~/projects/tools && git fetch && bash <(git show origin/master:laptop-zugang-einrichten.sh)` ausführen
+  (fragt das sudo-Passwort). Danach auf dev `ssh laptop hostname` prüfen, den Zugang in `~/.claude/CLAUDE.md`
+  (Abschnitt «System») nennen und diesen Punkt streichen.
+
 - **Kostenwächter zählt die Instanz `dev` nicht mit:** `wartungsheft-cost-watch.sh` meldet «Unbekannter Flavor
   a4-ram16-disk0 bei Instanz dev» und das Volume `dev-boot` als nicht eingeplant (Mail «Wartungsheft Cloud:
   Ressourcen-Hinweis» vom 08.12.); die Schätzung von CHF 53.96 pro Monat ist darum zu tief, und das Startguthaben
