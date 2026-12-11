@@ -1,6 +1,7 @@
 # Offene Punkte
 
-- **Frage 1439: Telegram-Gruppe auf dev nach Gorans Entscheid 1438a (dauerhaft auf dev)?** Kosten: dev
+- **Frage 1439 (Goran stellt die Antwort auf 2027 zurück): Telegram-Gruppe auf dev nach Gorans Entscheid 1438a
+  (dauerhaft auf dev)?** Bis dahin bleibt die Gruppe auf dem Laptop. Kosten: dev
   (a4-ram16-disk0) kostet geschätzt 0.02 €/h, rund 15 € im Monat bei Dauerbetrieb (Preisliste
   infomaniak.com/en/hosting/public-cloud/prices: a4_ram8_disk0 0.0145, a4_ram16_disk20_perf2 0.02446 €/h), dazu
   das Volume mit 100 GB perf1 (0.00011 €/GB/h, rund 8 €/Monat). Das hebt die Schätzung des Kostenwächters (rund
