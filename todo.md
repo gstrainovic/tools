@@ -8,6 +8,11 @@
   ohnehin rund um die Uhr. Vorschlag: Telegram bleibt auf dem Laptop, dev bekommt den Zugang per Rückkanal
   (Punkt oben). Grenzen für dev: Telegram erlaubt je Bot nur einen Abrufer (409 Conflict), dev schaltet sich per
   `leerlauf-aus.timer` ohne SSH ab; Token liegt im Tresor (`~/.claude/channels/telegram/.env`), Bun fehlt hier.
+  Weitere Option find-jobs-lauf (läuft dauernd, 2,6 GB RAM frei, Disk 84 % voll): dort läuft schon die Sitzung
+  `telegram` für den Akquise-Bot, absichtlich nur mit Schreibrecht auf eine Datei, weil der Lauf auf derselben
+  Maschine fremde Mails liest. Die Gruppe bräuchte einen eigenen Benutzer mit vollen Rechten auf eigene Klone von
+  `vesna`; Gorans Chrome (Skills `temu`, `ricardo`, `browser-wahl`) fehlt dort, das wäre ein Funktionsverlust.
+  Laptop müsste dann ohne `--channels` starten (`~/.local/bin/claude-akquise-start.sh` und `tools/.bashrc`).
 
 - **Laptop von dev aus erreichbar machen:** Auf dem Linux-Laptop einmal
   `cd ~/projects/tools && git fetch && bash <(git show origin/master:laptop-zugang-einrichten.sh)` ausführen
