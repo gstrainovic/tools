@@ -40,6 +40,12 @@
   `hinzu` meldet einen Skill nur, wenn es ihn unter `~/.claude/skills/` oder in `.claude/skills/` des Arbeitsordners
   (`cwd` der Hook-Eingabe) gibt, mit Test.
 
+- **`geheimnisse holen` kennt keine Einzeldatei:** `~/.claude/CLAUDE.md` (dev) verlangt, einzelne Dateien gezielt zu
+  holen, aber `holen` nimmt nur `--ueberschreiben` und übergeht weitere Argumente still; `geheimnisse holen
+  ~/.config/rclone/rclone.conf` schrieb darum alle fehlenden Dateien des Tresors auf dev (abweichende blieben
+  unverändert). Nächster Schritt: `holen <datei> …` holt nur die genannten Dateien und bricht bei unbekanntem
+  Argument ab, mit Test.
+
 - **Exa-Guthaben aufgebraucht:** `recherche.py` bricht mit «HTTP Error 402: Payment Required» ab;
   bis zur Aufladung nur mit `--ohne-exa` und Gegenprobe. Goran: Guthaben auf dashboard.exa.ai aufladen oder bis zum
   nächsten Monatsguthaben warten.
