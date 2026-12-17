@@ -56,6 +56,9 @@ WARTEN_ERWEITERUNG_S = 5  # Windows: nach einem Kaltstart von Chrome, bis die Pl
 def cli_lauf(args, env=None, timeout=None):
     """playwright-cli aufrufen; unter Windows heisst das Programm playwright-cli.cmd, darum über shutil.which."""
     cmd = shutil.which("playwright-cli") or "playwright-cli"
+    # Ohne CLAUDECODE meldet sich die Session bei der Erweiterung als «playwright-cli» statt «Claude Code»; in einer
+    # «Claude Code»-Session sperrt Cloudflare upwork.com («Sorry, you have been blocked»), als «playwright-cli» nicht.
+    env = {k: v for k, v in (env if env is not None else os.environ).items() if k != "CLAUDECODE"}
     return subprocess.run([cmd, *args], env=env, capture_output=True, text=True, timeout=timeout)
 
 

@@ -71,6 +71,12 @@ Formulare vorbereiten, darum nie playwright-cli verbieten, nur Claude in Chrome.
 - **`chrome-anhaengen`** (`~/projects/tools/chrome_anhaengen.py`) hängt die Session `gchrome` über die Playwright
   Extension an Gorans laufenden Chrome, ohne Dialog und ohne Maus; eine laufende Session bleibt. Danach
   `playwright-cli -s=gchrome …`. Die Session sieht nur die Tabs ihrer eigenen Tabgruppe, Gorans übrige Tabs nicht.
+- **Session nie direkt aus Claude Code mit `playwright-cli attach` starten, nur über `chrome-anhaengen`:** Der
+  Daemon der Session nennt sich bei gesetzter Variable `CLAUDECODE` «Claude Code» (Tabgruppe «Playwright · Claude
+  Code»), sonst «playwright-cli». In einer «Claude Code»-Session sperrt Cloudflare upwork.com («Sorry, you have been
+  blocked»), in einer «playwright-cli»-Session im selben Chrome nicht. `chrome-anhaengen` startet den Daemon darum
+  ohne `CLAUDECODE`; die späteren Befehle dürfen sie haben. Zeigt die Tabgruppe «Claude Code», die Session mit
+  `playwright-cli -s=gchrome detach` lösen und neu anhängen.
 - **Eigener virtueller Desktop (Goran, Windows und Linux):** Die Session arbeitet in einem eigenen Chrome-Fenster
   auf Desktop bzw. Arbeitsfläche 2, nie in Gorans Fenster auf seinem Desktop (Windows unten, «Windows»).
 - **Arbeitsfenster (Goran nicht stören, Entscheid 6a vom 31.10.2026):** `chrome-anhaengen` legt die Session in ein

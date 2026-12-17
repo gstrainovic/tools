@@ -11,6 +11,7 @@ SKRIPT = Path(__file__).with_name("chrome_anhaengen.py")
 
 FALSCH_CLI = """#!/bin/bash
 echo "$* TOKEN=${PLAYWRIGHT_MCP_EXTENSION_TOKEN:-}" >> "$AUFRUFE"
+[[ "$*" == attach* ]] && echo "${CLAUDECODE-ohne}" > "$AUFRUFE.claudecode"
 if [[ "$*" == *tab-list* ]]; then
   [[ -f "$OFFEN" ]] && { echo "- 0: (current) [Seite](https://example.com)"; exit 0; }
   echo "The browser 'gchrome' is not open, please run open first"; exit 1
@@ -150,6 +151,14 @@ class ChromeAnhaengen(unittest.TestCase):
         attach = [z for z in self.aufrufe() if z.startswith("attach")]
         self.assertEqual(attach, ["attach --extension=chrome --session=gchrome TOKEN=geheim123"])
         self.assertIn("angehängt", r.stdout)
+
+    def test_session_meldet_sich_als_playwright_cli_auch_aus_claude_code(self):
+        # playwright-cli nennt den Client «Claude Code», wenn CLAUDECODE gesetzt ist; in einer so benannten
+        # Session sperrt Cloudflare upwork.com, als «playwright-cli» nicht (17.12.2026).
+        self.env["CLAUDECODE"] = "1"
+        r = self.lauf()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual((self.tmp / "aufrufe.claudecode").read_text().strip(), "ohne")
 
     def test_laufende_session_bleibt_unberuehrt(self):
         (self.tmp / "offen").touch()
