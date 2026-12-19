@@ -172,8 +172,9 @@ def eigenes_fenster_sichern(fenster: Fenster, arbeits_id: int):
 
 
 def titel_setzen(session: str) -> str:
-    """Setzt im Session-Tab einen eindeutigen Titel; der Fenstertitel folgt dem aktiven Tab."""
-    titel = f"Arbeitsfenster {session}"
+    """Setzt im Session-Tab einen Titel, den es nur in diesem Lauf gibt (Tabs gelöster Sessions behalten ihren); der
+    Fenstertitel folgt dem aktiven Tab."""
+    titel = f"Arbeitsfenster {session} {os.getpid()}"
     cli_lauf([f"-s={session}", "run-code",
               f"async page => page.evaluate(() => {{ document.title = '{titel}'; return document.title; }})"])
     time.sleep(0.5)

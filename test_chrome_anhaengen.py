@@ -246,6 +246,16 @@ class ChromeAnhaengen(unittest.TestCase):
         self.assertTrue(self.auf_arbeitsflaeche_2(77))
         self.assertFalse(self.auf_arbeitsflaeche_2(2))
 
+    def test_alter_session_tab_in_gorans_fenster_verwirrt_die_pruefung_nicht(self):
+        # Ein gelöster Session-Tab behält seinen Titel; liegt er in Gorans Fenster, gab es den Titel zweimal.
+        self.setze_fenster([fenster(2, "google-chrome", "Arbeitsfenster gchrome - Google Chrome"),
+                            {**fenster(77, "google-chrome", "Alt - Google Chrome"), "workspace": 1}])
+        (self.konfig / "fenster-gchrome").write_text("77\n")
+        r = self.lauf()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertFalse(any("detach" in z for z in self.aufrufe()))
+        self.assertTrue(self.auf_arbeitsflaeche_2(77))
+
     def test_verschwundenes_arbeitsfenster_wird_ersetzt(self):
         (self.konfig / "fenster-gchrome").write_text("77\n")
         r = self.lauf()
