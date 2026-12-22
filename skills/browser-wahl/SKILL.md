@@ -196,6 +196,8 @@ anmelden und angehängt per CDP weiterarbeiten.
   `boundingBox()` (belegte Ausnahme). **Indexierung beantragen: fertiges Skript** `~/projects/tools/gsc_indexierung.ps1
   -Domain <domain> -Url <url>, …` (nach `chrome-anhaengen --zeigen`, im Vordergrund, meldet je URL die Bestätigung
   und bricht bei der ersten ohne ab); der folgende Ablauf ist darin umgesetzt.
+  Unter Linux und für URL-Präfix-Properties `~/projects/tools/gsc_indexierung_praefix.js` (Aufruf im Kopf der Datei;
+  arbeitet im Session-Tab, ohne neuen Tab, vor jeder URL `chrome-anhaengen --zeigen`).
   Search-Console-URL-Prüfung: `…/search-console/inspect?…` direkt liefert 404;
   stattdessen in einem frisch per `tab-new` geöffneten Tab (in einem älteren Tab blieb das Suchfeld unsichtbar)
   `search.google.com/search-console?resource_id=sc-domain%3A<domain>` laden, `chrome-anhaengen --zeigen` (nur
