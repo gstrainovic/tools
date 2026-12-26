@@ -143,6 +143,11 @@ Formulare vorbereiten, darum nie playwright-cli verbieten, nur Claude in Chrome.
 - Läuft Gorans Chrome nicht (nur ein
   Playwright-Chromium mit `--user-data-dir=/tmp/playwright…`), `google-chrome --restore-last-session &` starten
   und 25 s warten.
+- **Autofill nie, solange Goran am Gerät ist (Entscheid 1515b):** Echter Klick ins Login-Feld plus `ArrowDown` öffnet
+  Chromes Passwortliste, und dabei sprang Gorans Ansicht auf Arbeitsfläche 2 (Journal: Fokuswechsel in derselben
+  Sekunde). Sind die Felder schon beim Laden gefüllt (Feldlänge über 0), nur per JavaScript absenden. Sind sie leer,
+  Portal auslassen und Goran in einem Satz bitten, sich in seinem eigenen Fenster einzuloggen. Der folgende Weg gilt
+  nur mit Gorans Ja im selben Gespräch oder bei gesperrtem Bildschirm. Gilt auch für Agenten: in den Auftrag schreiben.
 - **Selbst einloggen mit gespeichertem Kennwort (Chrome-Passwortmanager):** im Login-Tab `click` ins Benutzer- oder
   E-Mail-Feld, dann `press ArrowDown` und `press Enter`: Chrome füllt Benutzer und Kennwort aus seinem Vorschlag.
   Mit `eval` nur die Länge der Feldwerte prüfen (nie den Wert), dann anmelden (Enter oder Absenden-Knopf). So am
