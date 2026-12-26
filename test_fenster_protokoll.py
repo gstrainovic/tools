@@ -11,12 +11,20 @@ class FensterProtokoll(unittest.TestCase):
     def test_sprung_nennt_den_befehl(self):
         self.assertIn("login.js", meldung((False, False), (True, True), ["run-code login.js"]))
 
-    def test_ohne_befehl_als_eigener_wechsel_markiert(self):
-        self.assertIn("Goran selbst", meldung((False, False), (True, True), []))
+    def test_eingabe_kurz_davor_heisst_goran_selbst_auch_bei_laufendem_befehl(self):
+        self.assertIn("Goran selbst", meldung((False, False), (True, True), ["run-code a.js"], 300))
 
-    def test_keine_zeile_ohne_wechsel_oder_beim_verlassen(self):
+    def test_ohne_eingabe_nicht_goran(self):
+        zeile = meldung((False, False), (True, True), ["run-code a.js"], 9000)
+        self.assertIn("ohne Eingabe", zeile)
+        self.assertIn("a.js", zeile)
+
+    def test_verlassen_wird_auch_protokolliert(self):
+        self.assertIn("sichtbar=False", meldung((True, True), (False, False), [], 200))
+
+    def test_keine_zeile_ohne_wechsel_und_beim_start(self):
         self.assertIsNone(meldung((True, True), (True, True), []))
-        self.assertIsNone(meldung((True, True), (False, False), []))
+        self.assertIsNone(meldung(None, (False, False), []))
 
 
 if __name__ == "__main__":
